@@ -15,8 +15,8 @@ die()
 ./build-waf.sh
 
 # run tests
-python waf-$1 configure build msdev clean || die build
+python3 waf-$1 configure build msdev clean || die build
 
 # reconfigure needs a special case
-python waf-$1 -t tests/reconfigure -o build-reconfigure configure --test-option || die build-reconfigure
-python waf-$1 -t tests/reconfigure -o build-reconfigure configure --reconfigure || die build-reconfigure
+python3 waf-$1 -t tests/reconfigure -o build-reconfigure configure --test-option || die build-reconfigure
+python3 waf-$1 -t tests/reconfigure -o build-reconfigure configure --reconfigure || die build-reconfigure
