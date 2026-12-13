@@ -5,3 +5,4 @@ build*/*
 *.sln
 waf-ext
 waf-noext
+*.swp
