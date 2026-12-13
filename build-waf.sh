@@ -5,7 +5,10 @@ PRELUDE=$'\tfrom waflib import Context\n\tContext.WAIFUVERSION=\'1.3.0\'\n\tsys.
 
 # a set of relatively stable tools
 # TODO: make it possible to override this list
-WAIFU_TOOLS="gitversion,reconfigure,msdev,fwgslib,cxx11,force_32bit,subproject,strip_on_install,enforce_pic"
+WAIFU_TOOLS="gitversion,reconfigure,msdev,fwgslib,cxx11,force_32bit,subproject,strip_on_install,enforce_pic,init,init-code-templates,init-licenses,init-cis"
+
+# init runs without wscript, so it's loaded here
+WAIFU_PRELUDE=$'\n\tfrom waflib.extras import init'
 
 echo "-- Building waf without waifu extensions: $TOOLS"
 
@@ -30,6 +33,6 @@ TOOLS=$TOOLS$(get_waifu_tools)
 echo "-- Building waf with waifu extensions: $TOOLS"
 
 pushd wafsrc
-	./waf-light "--tools=$TOOLS" "--prelude=$PRELUDE" --nostrip
+	./waf-light "--tools=$TOOLS" "--prelude=$PRELUDE$WAIFU_PRELUDE" --nostrip
 	mv waf ../waf-ext
 popd
